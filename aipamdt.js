@@ -102,9 +102,58 @@ function handleSearchResults(data, searchValue) {
     headerDiv.textContent = `Resultados para '${searchValue}':`;
     resultados.appendChild(headerDiv);
 
-    // Add each result
+    // Collect all unique years and count results per year
+    const yearCounts = {};
+    data.features.reverse().forEach(feature => {
+      const yearMatch = feature.attributes.AMDT.match(/(\d{4})/);
+      if (yearMatch) {
+        const year = yearMatch[1];
+        yearCounts[year] = (yearCounts[year] || 0) + 1;
+      }
+    });
+    
+    const years = Object.keys(yearCounts).reverse();
+
+    // Add year navigation if multiple years
+    if (years.length > 1) {
+      const navDiv = document.createElement('div');
+      navDiv.className = 'yearNavigation';
+      navDiv.innerHTML = '<span class="navLabel">Ir a año:</span> ';
+      
+      years.forEach((year, index) => {
+        const link = document.createElement('a');
+        link.href = `#year${year}`;
+        link.className = 'yearLink';
+        link.innerHTML = `${year} <span class="yearCount">(${yearCounts[year]})</span>`;
+        navDiv.appendChild(link);
+        
+        if (index < years.length - 1) {
+          navDiv.appendChild(document.createTextNode(' • '));
+        }
+      });
+      
+      resultados.appendChild(navDiv);
+    }
+
+    // Add each result (reversed order) with year separators
+    let currentYear = null;
     data.features.forEach(feature => {
       const attrs = feature.attributes;
+      
+      // Extract year from AMDT (first 4 digits)
+      const yearMatch = attrs.AMDT.match(/(\d{4})/);
+      const year = yearMatch ? yearMatch[1] : null;
+      
+      // Add year separator if year changes
+      if (year && year !== currentYear) {
+        const yearDiv = document.createElement('div');
+        yearDiv.className = 'yearSeparator';
+        yearDiv.id = `year${year}`;
+        yearDiv.textContent = `━━━ ${year} ━━━`;
+        resultados.appendChild(yearDiv);
+        currentYear = year;
+      }
+      
       const resultDiv = document.createElement('div');
       resultDiv.className = 'resultado';
 
@@ -122,10 +171,10 @@ function handleSearchResults(data, searchValue) {
 	  amdtDiv.textContent = "AMDT " + attrs.AMDT.replace("A_", "AIRAC ").replace("_","/");
       
 
-      // Create change description div
+      // Create change description div with highlighted search terms
       const cambioDiv = document.createElement('div');
       cambioDiv.className = 'resultadoCambio';
-      cambioDiv.textContent = attrs.Cambio;
+      cambioDiv.innerHTML = highlightSearchTerms(attrs.Cambio, searchValue);
 
       resultDiv.appendChild(amdtDiv);
       resultDiv.appendChild(cambioDiv);
@@ -136,6 +185,16 @@ function handleSearchResults(data, searchValue) {
   // Clear input and update placeholder
   searchInput.value = '';
   searchInput.placeholder = 'Introduzca texto para siguiente busqueda';
+}
+
+function highlightSearchTerms(text, searchValue) {
+  if (!searchValue || !text) return text;
+  
+  // Create regex to find search terms (case insensitive)
+  const regex = new RegExp(`(${searchValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  
+  // Replace matches with highlighted spans
+  return text.replace(regex, '<mark class="highlight">$1</mark>');
 }
 
 function handleSearchError(searchValue) {

@@ -164,6 +164,47 @@ img {
   font-weight: 600;
 }
 
+.yearNavigation {
+  background-color: #f0f8fb;
+  border: 1px solid #d0e8f0;
+  border-radius: 4px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.yearNavigation .navLabel {
+  color: #666;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.yearLink {
+  color: #4c85a2;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 3px;
+  transition: background-color 0.3s, color 0.3s;
+  display: inline-block;
+}
+
+.yearLink:hover {
+  background-color: #4c85a2;
+  color: white;
+}
+
+.yearSeparator {
+  text-align: center;
+  font-size: 1em;
+  color: #4c85a2;
+  padding: 20px 10px 10px;
+  margin: 25px 0 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  opacity: 0.8;
+}
+
 .resultado {
   background-color: #f9f7f7;
   border-left: 10px solid #e0e0e0;
@@ -203,6 +244,14 @@ img {
   font-size: 0.95em;
 }
 
+.highlight {
+  background-color: #fff59d;
+  color: #333;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
 .footer {
   text-align: center;
   padding: 15px 10px;
@@ -210,3 +259,7 @@ img {
   font-size: 0.9em;
 }
 
+.yearCount {
+  font-size: 0.8em;
+  color: #aaa;
+}
