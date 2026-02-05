@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>busca AMDT</title>
+
+    <meta name="author" content="División AIS - ENAIRE - 2020" />
+
+    <link rel="shortcut icon" href="web/AIP_azul_trans.ico" />
+    <link rel="apple-touch-icon" sizes="200x200" type="image/png" href="web/AIP_azul_trans.png" />
+    <link rel="icon" type="image/png" sizes="200x200" href="web/AIP_azul_trans.png" />
+    <meta name="busca AMDT" content="Búsquedas en las enmiendas al AIP España." />
+
+    <meta http-equiv="cache-control" content="max-age=0" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="expires" content="0" />
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+    <meta http-equiv="pragma" content="no-cache" />
+
+    <link rel="stylesheet" href="./web/w3.css" />
+    <link rel="stylesheet" href="./web/amdts.css" type="text/css" media="all" />
+  </head>
+  <body>
+    <div>
+      <div>
+        <img src="./web/enaire_29.png" alt="" />
+        <h1>
+          <small>busca</small>
+          <span id="titulo">AMDT</span>
+        </h1>
+        <p id="subtitulo">Búsquedas en las enmiendas al AIP</p>
+      </div>
+
+      <div id="searchContainer">
+        <div id="buscarBox">
+          <div class="search-wrapper">
+            <input type="text" id="searchInput" class="searchbox" placeholder="Introduzca texto a buscar" />
+            <button id="searchBtn" class="search-button">Buscar</button>
+          </div>
+        </div>
+        <div id="buscandoTXT" class="oculto">BUSCANDO...</div>
+        <div id="resultados"></div>
+      </div>
+    </div>
+
+     <div class="footer" >
+            <p >2026 - ENAIRE - <a href="mailto:ais@enaire.es?subject=busca AMDT">División AIS</a></p>
+        </div>
+
+    <script src="./aipamdt.js"></script>
+  </body>
+</html>
