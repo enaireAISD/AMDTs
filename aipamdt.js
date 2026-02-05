@@ -119,7 +119,7 @@ function handleSearchResults(data, searchValue) {
       // Create AMDT link
       const amdtDiv = document.createElement('div');
       amdtDiv.className = 'resultadoAMDT';
-	  amdtDiv.textContent = attrs.AMDT.replace("A_", "AIRAC ").replace("_","/");
+	  amdtDiv.textContent = "AMDT " + attrs.AMDT.replace("A_", "AIRAC ").replace("_","/");
       
 
       // Create change description div
